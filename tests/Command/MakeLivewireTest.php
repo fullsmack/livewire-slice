@@ -17,6 +17,8 @@ final class MakeLivewireTest extends TestCase
     {
         parent::setUp();
 
+        $this->requiresLivewire(3);
+
         // Clean up any test files created during testing
         $this->cleanupTestSlices();
     }

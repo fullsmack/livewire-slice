@@ -21,6 +21,23 @@ abstract class TestCase extends Orchestra
         $this->app->make(LivewireSliceRegistry::class)->clear();
     }
 
+    protected static function livewireMajorVersion(): int
+    {
+        return class_exists('Livewire\\Finder\\Finder') ? 4 : 3;
+    }
+
+    /**
+     * Skips the test unless the installed Livewire has the given major
+     * version. CI runs the suite against each supported version.
+     */
+    protected function requiresLivewire(int $major): void
+    {
+        if (static::livewireMajorVersion() !== $major)
+        {
+            $this->markTestSkipped("Requires Livewire {$major}.");
+        }
+    }
+
     protected function getPackageProviders($app): array
     {
         return [
