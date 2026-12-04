@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4113c37a78b92eb804afaf48740c9513",
+    "content-hash": "c7d481fe21487eff2a7d386ad1691e64",
     "packages": [
         {
             "name": "brick/math",
@@ -584,7 +584,7 @@
         },
         {
             "name": "fullsmack/laravel-slice",
-            "version": "dev-main",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/fullsmack/laravel-slice.git",
@@ -605,7 +605,6 @@
                 "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^11.0"
             },
-            "default-branch": true,
             "type": "library",
             "extra": {
                 "laravel": {
@@ -632,7 +631,7 @@
             "homepage": "https://github.com/fullsmack/laravel-slice",
             "support": {
                 "issues": "https://github.com/fullsmack/laravel-slice/issues",
-                "source": "https://github.com/fullsmack/laravel-slice/tree/main"
+                "source": "https://github.com/fullsmack/laravel-slice/tree/v0.4.0"
             },
             "time": "2026-12-04T12:07:24+00:00"
         },
@@ -9128,9 +9127,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "fullsmack/laravel-slice": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
