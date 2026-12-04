@@ -41,12 +41,17 @@ class MakeLivewireV4 extends MakeCommand
         $this->registerSliceWithFinder();
 
         // Prepend the slice namespace to the component name so Livewire's
-        // Finder resolves paths within the slice directory structure.
+        // Finder resolves paths within the slice directory structure. The
+        // name is kebab-cased first: Livewire kebab-cases each dot segment,
+        // which would turn "blog::PostList" into "blog::-post-list".
         $name = $this->argument('name');
 
         if ($name && !str_contains($name, '::'))
         {
-            $this->input->setArgument('name', $this->sliceName . '::' . $name);
+            $this->input->setArgument(
+                'name',
+                $this->sliceName . '::' . $this->locator()->normalizeComponentName($name),
+            );
         }
 
         return parent::handle();
@@ -72,6 +77,21 @@ class MakeLivewireV4 extends MakeCommand
             classPath: $classPath,
             classViewPath: $viewPath,
         );
+    }
+
+    /**
+     * Livewire derives a class component's view name from its view path
+     * relative to resources/views. A slice's views live elsewhere and are
+     * registered under the slice's view namespace, so use that instead.
+     */
+    protected function extractViewNamespace(string $viewPath): string
+    {
+        if ($this->sliceName !== null && $viewPath === $this->getLivewireViewPath())
+        {
+            return $this->sliceName . '::' . $this->locator()->viewFolder();
+        }
+
+        return parent::extractViewNamespace($viewPath);
     }
 
     protected function getLivewireNestedPath(): string

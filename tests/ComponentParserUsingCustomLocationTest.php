@@ -16,6 +16,14 @@ use FullSmack\LivewireSlice\ComponentParserUsingCustomLocation;
  */
 final class ComponentParserUsingCustomLocationTest extends TestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // ComponentParser only exists in Livewire 3.
+        $this->requiresLivewire(3);
+    }
+
     private function createParser(
         string $classNamespace = 'Slice\Blog\Livewire',
         string $classPath = '/app/src/blog/src/Livewire',
